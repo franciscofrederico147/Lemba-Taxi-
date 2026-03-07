@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LembaTáxi • Sobre Nós</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue-400: #5c9ded;
+            --blue-500: #3b82f6;
+            --blue-600: #1976d2;
+            --blue-700: #1565c0;
+            --blue-800: #0d47a1;
+            --blue-900: #0a2a4a;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-500: #adb5bd;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, var(--gray-100) 0%, var(--white) 100%);
+            min-height: 100vh;
+            color: var(--gray-900);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Botão Voltar */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            color: var(--gray-700);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            background: var(--gray-100);
+            border-color: var(--blue-500);
+            color: var(--blue-600);
+            transform: translateX(-4px);
+        }
+
+        .back-button svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--blue-800), var(--blue-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: var(--gray-700);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Cards Missão, Visão, Valores */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition);
+            opacity: 0;
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--blue-200);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--blue-100), var(--blue-200));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--blue-700);
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, var(--blue-200), var(--blue-300));
+        }
+
+        .card h3 {
+            color: var(--blue-800);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        /* Sobre a Empresa */
+        .about-section {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            color: var(--blue-800);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-section p {
+            color: var(--gray-700);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Valores secundários */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--gray-100);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .value-item:hover {
+            transform: translateY(-3px);
+            background: var(--blue-50);
+        }
+
+        .value-item svg {
+            width: 40px;
+            height: 40px;
+            color: var(--blue-600);
+            margin-bottom: 1rem;
+        }
+
+        .value-item h4 {
+            color: var(--blue-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--blue-600);
+            color: var(--blue-600);
+        }
+
+        .btn-outline:hover {
+            background: var(--blue-50);
+            color: var(--blue-800);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--gray-200);
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .about-section {
+                padding: 1.5rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Botão Voltar -->
+        <button class="back-button" onclick="window.history.back()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Voltar
+        </button>
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">LembaTáxi</h1>
+            <p class="subtitle">Transparência e segurança para Taxistas, Policiais e Gestores Públicos</p>
+        </header>
+
+        <!-- Cards Missão, Visão, Valores -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                </div>
+                <h3>Missão</h3>
+                <p>Garantir transparência e eficiência na fiscalização de táxis, promovendo segurança para taxistas, policiais e gestores públicos através da tecnologia.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4"/>
+                    </svg>
+                </div>
+                <h3>Visão</h3>
+                <p>Ser referência nacional em tecnologia para gestão de frotas e fiscalização de transportes públicos, contribuindo para um trânsito mais seguro e organizado.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3>Valores</h3>
+                <p>Transparência, eficiência, inovação, segurança e compromisso com a excelência em cada interação com nossa plataforma.</p>
+            </div>
+        </div>
+
+        <!-- Sobre a Empresa -->
+        <div class="about-section">
+            <h2>Sobre o LembaTáxi</h2>
+            <p>O LembaTáxi nasceu da necessidade de modernizar e tornar mais transparente a relação entre taxistas, órgãos fiscalizadores e gestores públicos. Nossa plataforma integra tecnologia de ponta com processos simplificados para garantir que todos os envolvidos tenham acesso a informações precisas e em tempo real.</p>
+        </div>
+
+        <!-- Valores Detalhados -->
+        <h2 style="color: var(--blue-800); text-align: center; margin: 3rem 0 1rem;">Nossos Compromissos</h2>
+        
+        <div class="values-grid">
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <h4>Transparência</h4>
+                <p>Informações claras e acessíveis para todos os usuários do sistema.</p>
+            </div>
+            
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 6h-2v3h-2V6h-2V4h2V1h2v3h2v2zm-6-2v2H9V4h6zm-6 8h6v2H9v-2zm10 4H5v-2h14v2zM5 8h2v2H5V8z"/>
+                </svg>
+                <h4>Eficiência</h4>
+                <p>Processos otimizados para resultados rápidos e precisos.</p>
+            </div>
+            
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2zm0 2a8 8 0 100 16 8 8 0 000-16zm1 4v4h3v2h-5V8h2z"/>
+                </svg>
+                <h4>Inovação</h4>
+                <p>Tecnologia de ponta para soluções modernas e eficazes.</p>
+            </div>
+            
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-1 .05 1.16.84 2 1.87 2 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <h4>Colaboração</h4>
+                <p>Trabalhamos juntos por um trânsito mais seguro.</p>
+            </div>
+        </div>
+
+        <!-- Botões de ação
+        <div class="button-group">
+            <button class="btn" onclick="window.location.href='/login'">Acessar Sistema</button>
+            <button class="btn btn-outline" onclick="window.location.href='/como-funciona'">Como Funciona</button>
+        </div>
+    -->
+        <!-- Botão Voltar (final) -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button class="back-button" onclick="window.history.back()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Voltar para página anterior
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            © LembaTaxi - 2026
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animação suave nos cards
+            const cards = document.querySelectorAll('.card, .value-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
